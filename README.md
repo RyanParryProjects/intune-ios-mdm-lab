@@ -18,7 +18,7 @@ A hands-on lab in a personal Microsoft 365 trial tenant. I set up Apple MDM in M
 | Policy | iOS compliance policy `IOS-LAB-COMPLIANCE` |
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Apple MDM push certificate] --> B[Lab user + SG-IOS-INTUNE-USERS]
   B --> C[iPhone: Company Portal enrolment]
   C --> D[Managed apps: Defender + Authenticator]
@@ -40,11 +40,11 @@ Intune needs an Apple MDM push certificate (APNs) before it can manage any Apple
 
 From the Company Portal I signed in with a lab user. The app explains what the organisation can and cannot see on a personally owned device (no browsing history, personal email, passwords or photos, and no location), then downloads a management profile that I installed in Settings > General > VPN & Device Management. The profile is signed by Microsoft's Intune service and contains the device enrolment challenge.
 
-![What management can and cannot see](screenshots/10-iPhone-Company-Portal-Device-Management-Privacy.png)
-![Company Portal: profile download](screenshots/11-iPhone-Company-Portal-Enrolment-Profile-Download.png)
-![How to install the management profile](screenshots/12-iPhone-Install-Management-Profile-Instructions.png)
-![Install Profile: signed by Intune](screenshots/13-iPhone-Install-Management-Profile.png)
-![Management profile installed](screenshots/14-iPhone-VPN-and-Device-Management-Profile-Installed.png)
+<img src="screenshots/10-iPhone-Company-Portal-Device-Management-Privacy.png" alt="What management can and cannot see" width="240">
+<img src="screenshots/11-iPhone-Company-Portal-Enrolment-Profile-Download.png" alt="Company Portal: profile download" width="240">
+<img src="screenshots/12-iPhone-Install-Management-Profile-Instructions.png" alt="How to install the management profile" width="240">
+<img src="screenshots/13-iPhone-Install-Management-Profile.png" alt="Install Profile: signed by Intune" width="240">
+<img src="screenshots/14-iPhone-VPN-and-Device-Management-Profile-Installed.png" alt="Management profile installed" width="240">
 
 In Entra the phone appears as a **registered** device with Intune as the MDM, next to my Windows laptop from the [Windows Intune lab](https://github.com/RyanParryProjects/intune-windows-defender-lab), which is **joined**.
 
@@ -54,9 +54,9 @@ In Entra the phone appears as a **registered** device with Intune as the MDM, ne
 
 I assigned Microsoft Defender and Microsoft Authenticator as managed apps. Intune prompts the user to let the organisation manage the app, and the install runs from the App Store without charging the Apple Account. Both apps showed as installed on the device, and Defender reported the device and network protection as healthy.
 
-![Managed app install prompt](screenshots/15-iPhone-Company-Portal-Managed-App-Install-Prompt-REDACTED.png)
-![Authenticator installing from the App Store](screenshots/16-iPhone-App-Store-Authenticator-Install-REDACTED.png)
-![Defender: everything looks good](screenshots/17-iPhone-Microsoft-Defender-Healthy-REDACTED.png)
+<img src="screenshots/15-iPhone-Company-Portal-Managed-App-Install-Prompt-REDACTED.png" alt="Managed app install prompt" width="240">
+<img src="screenshots/16-iPhone-App-Store-Authenticator-Install-REDACTED.png" alt="Authenticator installing from the App Store" width="240">
+<img src="screenshots/17-iPhone-Microsoft-Defender-Healthy-REDACTED.png" alt="Defender: everything looks good" width="240">
 
 ### 4. Created and assigned an iOS compliance policy
 
@@ -81,7 +81,8 @@ With the policy applied, the iPhone showed Compliant with both compliance polici
 
 I forgot the passcode on the lab phone and repeated wrong guesses locked it out ("iPhone Unavailable"). From Intune I sent two remote commands: **Reset/Remove passcode** and **Wipe**.
 
-![Lock screen asking for the passcode](screenshots/26-iPhone-Lock-Screen-Enter-Passcode.png)
+<img src="screenshots/26-iPhone-Lock-Screen-Enter-Passcode.png" alt="Lock screen asking for the passcode" width="240">
+
 ![Secure menu: Remove passcode](screenshots/06-iPhone-Secure-Menu-Remove-Passcode.png)
 ![Remove data menu: Wipe](screenshots/07-iPhone-Remove-Data-Menu-Wipe.png)
 ![Wipe confirmation](screenshots/08-iPhone-Wipe-Confirmation-Dialog.png)
@@ -108,7 +109,8 @@ I enrolled the restored phone again. It came back as a fresh device record with 
 The new device immediately showed **Error** against `IOS-LAB-COMPLIANCE`, and the Company Portal said **Update device password** and **Automatic remediation failed**.
 
 ![Compliance state: Error](screenshots/28-iPhone-Compliance-Error-After-Re-enrolment-REDACTED.png)
-![Company Portal: update device password](screenshots/27-iPhone-Company-Portal-Noncompliant-Update-Password.png)
+
+<img src="screenshots/27-iPhone-Company-Portal-Noncompliant-Update-Password.png" alt="Company Portal: update device password" width="240">
 
 **Cause:** a freshly restored phone has no passcode, and the policy requires one. The "automatic remediation failed" message is expected on iOS. Intune can evaluate a passcode but it cannot set one, so the user has to.
 
